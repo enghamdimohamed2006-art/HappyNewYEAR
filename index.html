@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080D1C">
+<title>New Year 2027 | A New Beginning</title>
+<meta name="claude:search" content="A bilingual Arabic and English New Year 2027 greeting website in navy and gold. It has a welcome screen, a countdown to 2027, an opening gift box with random wishes, a form to write your own wish, and fireworks. Also known as a New Year greeting card or countdown page.">
+<meta name="description" content="رحلة صغيرة لاستقبال عام 2027 بالأمل والأمنيات الجميلة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   جميع تنسيقات الموقع CSS موجودة هنا داخل head
+   ===================================================== */
+:root{--bg:#080D1C;--gold:#D4AF65;--gold-light:#F4D99A;--white:#F8F5EF;--muted:#B8B9C4;--border:rgba(212,175,101,.25);--shadow:0 0 45px rgba(212,175,101,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;overflow:hidden;background:var(--bg);color:var(--white);font-family:'Cairo',sans-serif}
+body.english{font-family:'Poppins',sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+::selection{background:var(--gold);color:var(--bg)}
+.background{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(35,49,79,.55),transparent 60%),linear-gradient(145deg,#080D1C,#0B1020 55%,#080D1C)}
+.background:before,.background:after{content:"";position:absolute;width:450px;height:450px;border-radius:50%;filter:blur(120px);opacity:.12;background:var(--gold);animation:glow 9s ease-in-out infinite alternate}
+.background:before{top:-220px;right:-120px}.background:after{bottom:-250px;left:-120px;animation-delay:3s}
+@keyframes glow{from{transform:translate(0,0) scale(.8)}to{transform:translate(60px,-30px) scale(1.2)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site-header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(8,13,28,.85),transparent)}
+.logo{direction:ltr;color:var(--gold);font-size:25px;font-weight:800;letter-spacing:3px;font-family:'Poppins',sans-serif}
+.logo span:last-child{font-size:15px}
+.header-controls{display:flex;gap:10px}
+.control-btn{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--white);border-radius:30px;padding:9px 16px;font-size:12px;transition:.3s}
+.control-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,101,.08)}
+.control-btn.pulse{border-color:var(--gold);color:var(--gold-light);animation:btnPulse 1.5s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,175,101,.55)}50%{transform:scale(1.1);box-shadow:0 0 0 10px rgba(212,175,101,0)}}
+@media(max-width:600px){.site-header{padding:15px 4%}.logo{font-size:20px}.control-btn{padding:8px 11px;font-size:10px}}
+
+.scene{position:fixed;inset:0;width:100%;height:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:100px 22px 45px;overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06) translateY(20px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),visibility 1s}
+.scene.active{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1) translateY(0);z-index:2}
+.scene-content{width:100%;max-width:850px;margin:auto;text-align:center;animation:contentReveal 1.2s both}
+@keyframes contentReveal{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:3px;margin-bottom:22px}
+h1{color:var(--gold-light);font-size:clamp(30px,5vw,55px);line-height:1.6;margin-bottom:12px}
+h2{color:var(--white);font-size:clamp(22px,3vw,32px);line-height:1.7;margin-bottom:20px}
+h3{color:var(--gold-light);font-size:21px;line-height:1.8;margin-bottom:15px}
+.message,.scene-description{color:var(--muted);font-size:16px;line-height:2.2}
+.message p{margin:13px 0}
+.scene-description{max-width:700px;margin:0 auto 35px}
+.main-btn{position:relative;overflow:hidden;border:none;border-radius:50px;padding:15px 35px;margin-top:25px;color:#101522;background:linear-gradient(135deg,var(--gold-light),var(--gold));font-size:15px;font-weight:800;box-shadow:0 8px 30px rgba(212,175,101,.18);transition:.4s}
+.main-btn:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(212,175,101,.35)}
+.main-btn:active{transform:scale(.97)}
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
+.secondary-btn{background:transparent;border:1px solid var(--gold);color:var(--gold-light);border-radius:40px;padding:12px 28px;margin-top:18px;transition:.3s}
+.secondary-btn:hover{background:rgba(212,175,101,.1)}
+.hidden{display:none!important}
+@media(max-width:600px){.scene{padding:100px 18px 30px}.scene-description,.message{font-size:14px;line-height:2.1}.main-btn{padding:13px 25px;font-size:13px}}
+@media(max-height:700px){.scene{align-items:flex-start}.scene-content{padding-bottom:20px}.eyebrow{margin-bottom:10px}.scene-description{margin-bottom:18px}}
+
+.countdown-timer{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:650px;margin:40px auto}
+      .time-box{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:22px 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+      .time-box span{display:block;color:var(--gold-light);font-size:clamp(30px,5vw,48px);font-weight:700;font-family:'Poppins',sans-serif}
+      .time-box small{color:var(--muted);font-size:12px}
+      @media(max-width:600px){.countdown-timer{gap:8px}.time-box{padding:15px 5px;border-radius:12px}.time-box span{font-size:28px}.time-box small{font-size:10px}}
+
+.gift-box{position:relative;width:150px;height:130px;margin:55px auto 20px;cursor:pointer;transition:transform .5s;animation:giftFloat 3s infinite ease-in-out}
+    @keyframes giftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .gift-body{position:absolute;bottom:0;left:0;width:150px;height:95px;background:linear-gradient(135deg,#D4AF65,#9D7132);border-radius:8px;box-shadow:0 15px 40px rgba(0,0,0,.3)}
+    .gift-lid{position:absolute;top:24px;left:-10px;width:170px;height:28px;z-index:3;border-radius:7px;background:linear-gradient(135deg,#F4D99A,#B78B47);transform-origin:left center;transition:transform .8s}
+    .gift-ribbon{position:absolute;left:62px;bottom:0;width:27px;height:95px;background:#F4D99A;z-index:2}
+    .gift-bow{position:absolute;top:-4px;left:57px;width:35px;height:25px;border:7px solid #F4D99A;border-radius:50%;z-index:4}
+    .gift-box.opened .gift-lid{transform:translate(-20px,-60px) rotate(-30deg)}
+    .gift-box.opened{animation:none}
+    @keyframes cardReveal{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .cards-hint{color:var(--muted);font-size:14px;margin:10px 0 24px}
+    .cards-row{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:10px auto 0}
+    .flip-card{perspective:1100px;width:170px;height:240px;padding:0;border:none;background:none;color:inherit;cursor:pointer;opacity:0;animation:cardIn .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+    @keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .flip-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px;border-radius:20px}
+    .flip-inner{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+    .flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+    .face:before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,101,.16);border-radius:12px;pointer-events:none}
+    .face-front{background:radial-gradient(circle at 50% 50%,rgba(212,175,101,.12),transparent 62%),linear-gradient(160deg,#172035,#0A111F);box-shadow:var(--shadow)}
+    .flip-card:not(.flipped):hover .face-front{border-color:var(--gold);box-shadow:0 0 38px rgba(212,175,101,.3)}
+    .num{position:absolute;top:18px;color:var(--gold);font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:3px;opacity:.8}
+    .num.bottom{top:auto;bottom:18px}
+    .core{position:relative;display:flex;align-items:center;justify-content:center;width:96px;height:96px}
+    .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(244,217,154,.35),transparent 68%);animation:haloPulse 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+    .core .gem{position:relative;color:var(--gold-light);font-size:56px;line-height:1;text-shadow:0 0 18px rgba(244,217,154,.85);animation:gemPulse 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+    @keyframes haloPulse{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+    @keyframes gemPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+    .face-back{transform:rotateY(180deg);padding:30px 18px;background:linear-gradient(150deg,#27324f,#0F182C);border-color:rgba(212,175,101,.5);box-shadow:0 0 36px rgba(212,175,101,.2)}
+    .face-back .orn{color:var(--gold);font-size:14px;margin-bottom:12px}
+    .face-back .msg{color:var(--gold-light);font-size:18px;font-weight:600;line-height:1.95}
+    @media(max-width:600px){.gift-box{transform:scale(.9)}.gift-box.opened{transform:scale(.9)}.cards-row{gap:12px}.flip-card{width:calc(50% - 6px);max-width:170px;height:225px}.face-back .msg{font-size:16px}}
+
+.wish-form{width:100%;max-width:600px;margin:30px auto;text-align:start}
+    .wish-form label{display:block;color:var(--gold-light);margin-bottom:12px;font-size:14px}
+    .wish-form textarea{width:100%;min-height:150px;resize:vertical;padding:20px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:#fff;font-size:15px;line-height:1.9;outline:none;transition:.3s}
+    .wish-form textarea:focus{border-color:var(--gold);box-shadow:0 0 20px rgba(212,175,101,.1)}
+    .wish-form textarea::placeholder{color:#858B9B}
+    .privacy-note{display:block;color:#9297A6;font-size:11px;margin-top:15px;text-align:center}
+    .wish-form .main-btn{display:block;margin:25px auto 0}
+    .wish-success{max-width:600px;margin:30px auto;padding:25px;border:1px solid var(--border);background:rgba(212,175,101,.06);border-radius:20px;animation:cardReveal .8s both}
+    .wish-success p{color:var(--muted);line-height:2}
+
+.final-year{direction:ltr;color:var(--gold);font-family:'Poppins',sans-serif;font-size:clamp(45px,8vw,75px);letter-spacing:5px;margin:5px 0 20px}
+    .final-greeting{margin-top:30px;padding-top:20px;border-top:1px solid var(--border)}
+    .final-greeting h2{color:var(--gold-light)}
+
+.fireworks-container{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.firework{position:absolute;width:5px;height:5px;border-radius:50%;animation:explode 1.5s ease-out forwards}
+@keyframes explode{0%{opacity:1;box-shadow:0 0 0 0 var(--gold)}100%{opacity:0;box-shadow:0 -65px 0 2px var(--gold),45px -45px 0 1px #fff,65px 0 0 2px var(--gold-light),45px 45px 0 1px #fff,0 65px 0 2px var(--gold),-45px 45px 0 1px #fff,-65px 0 0 2px var(--gold-light),-45px -45px 0 1px #fff}}
+
+/* شكل زر الموسيقى قبل وبعد تفعيلها */
+.control-btn:disabled{opacity:.65;cursor:not-allowed}
+</style>
+
+<style>
+/* تكبير العناوين الرئيسية */
+h1 {
+    font-size: clamp(34px, 5.5vw, 62px) !important;
+}
+
+h2 {
+    font-size: clamp(25px, 3.5vw, 37px) !important;
+}
+
+h3 {
+    font-size: 24px !important;
+}
+
+/* تكبير النصوص والفقرات */
+.message,
+.scene-description {
+    font-size: 18px !important;
+    line-height: 2.3 !important;
+}
+
+/* تكبير العناوين الصغيرة */
+.eyebrow {
+    font-size: 14px !important;
+}
+
+/* تكبير الأزرار */
+.main-btn {
+    font-size: 17px !important;
+}
+
+.secondary-btn {
+    font-size: 16px !important;
+}
+
+/* تكبير النصوص داخل نموذج الأمنية */
+.wish-form label {
+    font-size: 16px !important;
+}
+
+.wish-form textarea {
+    font-size: 17px !important;
+}
+
+.privacy-note {
+    font-size: 13px !important;
+}
+
+/* تحسين حجم الخط على الموبايل */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 34px !important;
+    }
+
+    h2 {
+        font-size: 25px !important;
+    }
+
+    h3 {
+        font-size: 21px !important;
+    }
+
+    .message,
+    .scene-description {
+        font-size: 16px !important;
+    }
+
+    .main-btn {
+        font-size: 15px !important;
+    }
+}
+</style>
+
+</head>
+<body>
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+
+<header class="site-header">
+  <div class="logo">2027 <span>✦</span></div>
+  <div class="header-controls">
+    <button class="control-btn" id="languageButton" type="button">English</button>
+    <button class="control-btn" id="musicButton" type="button"><span id="musicIcon">♫</span> <span id="musicText"></span></button>
+  </div>
+</header>
+
+
+<main>
+<section class="scene active" id="welcomeScene">
+  <div class="scene-content">
+    <div class="eyebrow" data-ar="بداية حكاية جديدة" data-en="A NEW BEGINNING"></div>
+    <h1 data-ar="كل سنة وإنتوا طيبين ❤" data-en="Happy New Year ❤"></h1>
+    <h2 data-ar="حكاية جديدة... وأمل ملوش حدود" data-en="A New Story... Endless Hope"></h2>
+    <div class="message">
+      <p data-ar="في حكايات بتبدأ من لحظة، وفي أمنيات بتستنى فرصة، وفي أيام جديدة بتيجي ومعاها أمل إن الجاي يكون أجمل." data-en="Some stories begin with a single moment. Some dreams wait for the right opportunity. And every new day brings the hope that beautiful things are still ahead."></p>
+      <p data-ar="ومع بداية سنة جديدة، خلينا نستقبلها بقلوب أخف، وأحلام أكبر، وأمل ملوش حدود." data-en="As a new year begins, let's welcome it with lighter hearts, bigger dreams, and endless hope."></p>
+      <p data-ar="يمكن أجمل لحظاتنا لسه مستنيانا... ❤" data-en="Perhaps our most beautiful moments are still waiting for us... ❤"></p>
+    </div>
+    <button class="main-btn" id="startButton" type="button"><span data-ar="✨ ابدأ رحلتك" data-en="✨ Start Your Journey"></span></button>
+  </div>
+</section>
+
+<section class="scene" id="countdownScene">
+  <div class="scene-content">
+    <div class="eyebrow" data-ar="لحظة منتظرة" data-en="A MOMENT TO REMEMBER"></div>
+    <div id="countdownContent">
+      <h2 data-ar="لحظات قليلة تفصلنا عن بداية حكاية جديدة..." data-en="Just moments away from a brand-new chapter..."></h2>
+      <p class="scene-description" data-ar="كل ثانية بتقربنا من سنة جديدة، وفرص جديدة، وأحلام لسه مستنية تتحقق." data-en="Every second brings us closer to a new year, new opportunities, and waiting dreams to come true."></p>
+      
+      <div class="countdown-timer">
+        <div class="time-box"><span id="days">00</span><small data-ar="يوم" data-en="Days"></small></div>
+        <div class="time-box"><span id="hours">00</span><small data-ar="ساعة" data-en="Hours"></small></div>
+        <div class="time-box"><span id="minutes">00</span><small data-ar="دقيقة" data-en="Minutes"></small></div>
+        <div class="time-box"><span id="seconds">00</span><small data-ar="ثانية" data-en="Seconds"></small></div>
+      </div>
+    </div>
+    <div id="newYearCelebration" class="hidden">
+      <h1 data-ar="أهلاً بعام 2027 ❤" data-en="Welcome, 2027! ❤"></h1>
+      <p class="scene-description" data-ar="يا رب تكون بداية لكل خير، وسنة مليانة جبر وفرحة وراحة بال، وتكون أيامها أحن علينا من كل اللي فات." data-en="May this year bring new beginnings, beautiful blessings, happiness, and peace of mind. May its days be kinder than all the ones before."></p>
+      <button class="main-btn" id="toGiftButton" type="button"><span data-ar="🎁 اكتشف هديتك" data-en="🎁 Discover Your Gift"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="giftScene">
+  <div class="scene-content">
+    
+    <div class="eyebrow" data-ar="حاجة صغيرة من القلب" data-en="A LITTLE SOMETHING FOR YOU"></div>
+    <h2 data-ar="🎁 هدية صغيرة ليك" data-en="🎁 A Little Gift for You"></h2>
+    <p class="scene-description" data-ar="جوا الصندوق ده شوية كلمات وأمنيات من القلب... يمكن تلاقي بينهم رسالة كنت محتاج تسمعها، أو دعوة تتمنى تتحقق." data-en="Inside this little box are heartfelt words and beautiful wishes. Maybe you'll find a message you needed to hear, or a wish you've been hoping would come true."></p>
+    <div class="gift-box" id="giftBox"><div class="gift-lid"></div><div class="gift-body"></div><div class="gift-ribbon"></div><div class="gift-bow"></div></div>
+    <button class="main-btn" id="openGiftButton" type="button"><span data-ar="🎁 افتح هديتك" data-en="🎁 Open Your Gift"></span></button>
+    <div id="giftMessage" class="hidden">
+      <div class="eyebrow" style="margin-top:30px" data-ar="✨ نجومك السبعة" data-en="✨ YOUR SEVEN STARS"></div>
+      <p class="cards-hint" data-ar="دوس على النجمة في أي كارت وشوف الرسالة اللي في ضهره" data-en="Tap the star on any card to reveal the message on its back"></p>
+      <div class="cards-row" id="cardsRow"></div>
+      <button class="secondary-btn" id="toWishButton" type="button"><span data-ar="✨ اكتب أمنيتك" data-en="✨ Make Your Wish"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="wishScene">
+  <div class="scene-content">
+    
+    <div class="eyebrow" data-ar="أمنية لبداية جديدة" data-en="A WISH FOR A NEW BEGINNING"></div>
+    <h2 data-ar="✨ أمنيتك في 2027" data-en="✨ Your Wish for 2027"></h2>
+    <h3 data-ar="يا ترى نفسك في إيه السنة دي؟" data-en="What is your heart wishing for this year?"></h3>
+    <p class="scene-description" data-ar="خد لحظة مع نفسك، وفكر في أمنية نفسك تشوفها حقيقة. يمكن تكون حلم كبير، أو دعوة مستني استجابتها، أو مجرد أمنية إن الأيام الجاية تكون أحن وأجمل." data-en="Take a moment for yourself and think of something you'd love to see come true. It could be a big dream, a prayer waiting to be answered, or simply a wish for kinder and brighter days ahead."></p>
+    <form class="wish-form" id="wishForm">
+      <label for="wishInput" data-ar="اكتب  أمنيتك  هنا ومتنساش  تدعيلي  دعوة حلوه  من  قلبك" data-en="Write your wish here"></label>
+      <textarea id="wishInput" maxlength="1000" required></textarea>
+      <button class="main-btn" type="submit"><span data-ar="❤ أرسل أمنيتي" data-en="❤ Send My Wish"></span></button>
+      <small class="privacy-note" data-ar="بالضغط على الزر هتفتح محادثة واتساب لإرسال أمنيتك." data-en="Clicking the button will open WhatsApp so you can send your wish."></small>
+    </form>
+    <div class="wish-success hidden" id="wishSuccess">
+      <h3 data-ar="❤ أمنية جميلة من قلبك" data-en="❤ A Beautiful Wish from Your Heart"></h3>
+      <p data-ar="❤ أتمنى من قلبي إن أمنيتك دي تلاقي طريقها للنور، وإن السنة دي تحمل ليك من الخير أجمل مما تتمنى." data-en="❤ I truly hope your wish finds its way into reality, and that this year brings you more goodness than you could ever imagine."></p>
+      <button class="main-btn" id="toFinalButton" type="button"><span data-ar="✨ كمّل الرحلة" data-en="✨ Continue the Journey"></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="finalScene">
+  <div class="scene-content">
+    
+    <div class="eyebrow" data-ar="حكاية جميلة ولسه مكملة" data-en="A BEAUTIFUL NEW CHAPTER"></div>
+    <h1 data-ar="ولسه الحكاية مكملة..." data-en="And the Story Goes On..."></h1>
+    <div class="final-year">2027 ❤</div>
+    <div class="message">
+      <p data-ar="سنة جديدة بتفتح أبوابها، ومعاها فرص كتير للحلم والمحاولة والبدايات الجميلة." data-en="A new year opens its doors, bringing countless opportunities to dream, try again, and embrace beautiful beginnings."></p>
+      <p data-ar="أتمنى تكون الأيام الجاية أحن على قلوبنا، وإن كل واحد يلاقي فيها فرحته، ويقرب من حلمه، ويعيش لحظات تستاهل تفضل في الذاكرة." data-en="May the days ahead be kinder to our hearts. May everyone find their happiness, get closer to their dreams, and experience moments worth keeping forever."></p>
+      <p data-ar="خليك دايماً مؤمن إن مهما كانت الأيام اللي فاتت، لسه فيه حاجات جميلة تستاهل نستناها." data-en="Always believe that no matter what the past days have brought, there are still beautiful things worth looking forward to."></p>
+    </div>
+    <div class="final-greeting">
+      <h2 data-ar="كل سنة وإنتوا طيبين ❤" data-en="Happy New Year ❤"></h2>
+      <p class="scene-description" data-ar="سنة 2027 تكون مليانة خير وسعادة وراحة بال للجميع." data-en="May 2027 be filled with goodness, happiness, and peace for everyone."></p>
+    </div>
+    <button class="main-btn" id="restartButton" type="button"><span data-ar="↻ عيش الرحلة من جديد" data-en="↻ Experience the Journey Again"></span></button>
+  </div>
+</section>
+</main>
+
+
+<div class="fireworks-container" id="fireworksContainer"></div>
+
+<!-- =====================================================
+     AUDIO: غيّر مسار الأغنية في src فقط
+     مثال: audio/song.mp3
+     ضع ملف MP3 داخل مجلد audio بجوار index.html
+     ===================================================== -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="./We Wish You A Merry Christmas KARAOKE 🎤🔔 Christmas Karaoke Song Love to Sing 🎄(MP3_320K).mp3.mpeg" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+
+
+<script>
+const WHATSAPP_NUMBER = "201123840432";
+const newYearDate = new Date("2027-01-01T00:00:00+02:00").getTime();
+// للمعاينة: افتح الصفحة بإضافة #preview في آخر الرابط لتخطي العد التنازلي
+// للتجربة بس: افتح الصفحة بـ  index.html#preview  عشان تتخطى العد التنازلي وتسمع الأغنية فورًا
+const PREVIEW_SKIP_COUNTDOWN = location.hash === "#preview";
+// const PREVIEW_SKIP_COUNTDOWN = true;
+
+/* ===== 🎵 ربط عنصر الصوت الموجود في HTML =====
+   مسار الملف يتغير من src داخل عنصر <audio> بالأعلى فقط. */
+const song = document.getElementById("backgroundMusic");
+song.volume = 0.8;
+
+let currentLanguage = "ar", countdownInterval = null, currentCardIndex = -1,
+    shuffledCards = [], musicEnabled = false;
+
+const giftCards = [
+  {ar:"لسه الأجمل جاي ✨", en:"The best is still ahead ✨"},
+  {ar:"يا رب الفرحة متفارقش قلبك ❤", en:"May joy never leave your heart ❤"},
+  {ar:"كل يوم جديد فرصة تبدأ من جديد", en:"Every new day is a fresh start"},
+  {ar:"يا رب تشوف نتيجة كل تعب صبرت عليه", en:"May you see the reward for all your effort"},
+  {ar:"يا رب قلبك يعرف معنى الطمأنينة", en:"May your heart know true peace"},
+  {ar:"اللهم اجعلها سنة جبر وعوض جميل", en:"May it be a year of healing and goodness"},
+  {ar:"متتنازلش عن حلمك أبداً", en:"Never give up on your dream"}
+];
+
+const scenes = document.querySelectorAll(".scene");
+const languageButton = document.getElementById("languageButton");
+const musicButton = document.getElementById("musicButton");
+const musicText = document.getElementById("musicText");
+const $ = id => document.getElementById(id);
+
+// تظل الموسيقى غير متاحة من الزر حتى تنتهي مهلة العد التنازلي.
+let musicAvailable = false;
+
+function updateMusicLabel(){
+  musicText.textContent = currentLanguage === "ar"
+    ? (musicEnabled ? "إيقاف الموسيقى" : (musicAvailable ? "تشغيل الموسيقى" : "تبدأ مع 2027"))
+    : (musicEnabled ? "Stop Music" : (musicAvailable ? "Play Music" : "Starts with 2027"));
+  musicButton.disabled = !musicAvailable;
+  musicButton.setAttribute("aria-label", musicText.textContent);
+}
+
+function updateLanguage(){
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("english", currentLanguage === "en");
+  document.querySelectorAll("[data-ar]").forEach(el => { el.textContent = el.dataset[currentLanguage]; });
+  languageButton.textContent = currentLanguage === "ar" ? "English" : "العربية";
+  updateMusicLabel();
+  $("wishInput").placeholder = currentLanguage === "ar" ? "في السنة الجديدة أتمنى..." : "In the new year, I wish for...";
+  refreshCards();
+}
+
+languageButton.addEventListener("click", () => {
+  currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+  updateLanguage();
+});
+
+function showScene(sceneId){
+  scenes.forEach(scene => scene.classList.remove("active"));
+  $(sceneId).classList.add("active");
+  if(sceneId === "finalScene") launchFireworks();
+}
+
+function showCelebration(){
+  // هذه اللحظة هي بداية السماح بتشغيل الموسيقى.
+  clearInterval(countdownInterval);
+  $("countdownContent").classList.add("hidden");
+  $("newYearCelebration").classList.remove("hidden");
+  launchFireworks();
+  musicAvailable = true;
+  updateMusicLabel();
+  playSong();
+}
+
+function updateCountdown(){
+  const diff = newYearDate - Date.now();
+  if(diff <= 0){ showCelebration(); return; }
+  const pad = n => String(n).padStart(2, "0");
+  $("days").textContent = pad(Math.floor(diff / 86400000));
+  $("hours").textContent = pad(Math.floor(diff / 3600000) % 24);
+  $("minutes").textContent = pad(Math.floor(diff / 60000) % 60);
+  $("seconds").textContent = pad(Math.floor(diff / 1000) % 60);
+}
+
+function startCountdown(){
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+$("startButton").addEventListener("click", () => {
+  showScene("countdownScene");
+  clearInterval(countdownInterval);
+  if(PREVIEW_SKIP_COUNTDOWN || Date.now() >= newYearDate){
+    showCelebration();
+  } else {
+    $("countdownContent").classList.remove("hidden");
+    $("newYearCelebration").classList.add("hidden");
+    startCountdown();
+  }
+});
+
+$("toGiftButton").addEventListener("click", () => showScene("giftScene"));
+
+function shuffleCards(){
+  shuffledCards = [...giftCards];
+  for(let i = shuffledCards.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledCards[i], shuffledCards[j]] = [shuffledCards[j], shuffledCards[i]];
+  }
+  currentCardIndex = -1;
+}
+
+let flippedCount = 0;
+
+function refreshCards(){
+  document.querySelectorAll("#cardsRow .flip-card").forEach(el => {
+    const m = shuffledCards[el.dataset.idx];
+    if(m) el.querySelector(".msg").textContent = currentLanguage === "ar" ? m.ar : m.en;
+    el.setAttribute("aria-label", currentLanguage === "ar" ? "كارت " + (+el.dataset.idx + 1) : "Card " + (+el.dataset.idx + 1));
+  });
+}
+
+function buildCards(){
+  const row = $("cardsRow");
+  row.innerHTML = "";
+  flippedCount = 0;
+  shuffleCards();
+  shuffledCards.forEach((_, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "flip-card";
+    card.dataset.idx = i;
+    card.dataset.counted = "";
+    card.style.setProperty("--d", (i * 0.13) + "s");
+    card.innerHTML =
+      '<div class="flip-inner">' +
+        '<div class="face face-front"><span class="num">' + num + '</span>' +
+          '<div class="core"><div class="halo"></div><div class="gem">\u2726</div></div></div>' +
+        '<div class="face face-back"><div class="orn">\u2726</div><p class="msg"></p><span class="num bottom">' + num + '</span></div>' +
+      '</div>';
+    card.addEventListener("click", () => {
+      card.classList.toggle("flipped");
+      if(card.classList.contains("flipped") && !card.dataset.counted){
+        card.dataset.counted = "1";
+        flippedCount++;
+        if(flippedCount === shuffledCards.length) setTimeout(launchFireworks, 700);
+      }
+    });
+    row.appendChild(card);
+  });
+  refreshCards();
+}
+
+function openGift(){
+  const giftBox = $("giftBox");
+  if(giftBox.classList.contains("opened")) return;
+  giftBox.classList.add("opened");
+  $("openGiftButton").classList.add("hidden");
+  launchFireworks();
+  setTimeout(() => {
+    $("giftMessage").classList.remove("hidden");
+    buildCards();
+  }, 650);
+}
+
+$("openGiftButton").addEventListener("click", openGift);
+$("giftBox").addEventListener("click", openGift);
+$("toWishButton").addEventListener("click", () => showScene("wishScene"));
+
+$("wishForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const wish = $("wishInput").value.trim();
+  if(!wish){ $("wishInput").focus(); return; }
+  const message = currentLanguage === "ar"
+    ? `أمنيتي لعام 2027 ❤\n\n${wish}\n\nكل سنه وإنت بخير!`
+    : `My wish for 2027 ❤\n\n${wish}\n\nHappy New Year!`;
+  const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  $("wishForm").classList.add("hidden");
+  $("wishSuccess").classList.remove("hidden");
+});
+
+$("toFinalButton").addEventListener("click", () => showScene("finalScene"));
+
+$("restartButton").addEventListener("click", () => {
+  shuffleCards();
+  $("giftBox").classList.remove("opened");
+  $("giftMessage").classList.add("hidden");
+  $("cardsRow").innerHTML = "";
+  $("openGiftButton").classList.remove("hidden");
+  $("wishForm").classList.remove("hidden");
+  $("wishSuccess").classList.add("hidden");
+  $("wishInput").value = "";
+  $("countdownContent").classList.remove("hidden");
+  $("newYearCelebration").classList.add("hidden");
+  clearInterval(countdownInterval);
+  showScene("welcomeScene");
+});
+
+function launchFireworks(){
+  const container = $("fireworksContainer");
+  const colors = ["var(--gold)", "var(--gold-light)", "#fff"];
+  for(let i = 0; i < 18; i++){
+    setTimeout(() => {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.left = Math.random() * 100 + "%";
+      fw.style.top = Math.random() * 75 + "%";
+      fw.style.background = colors[i % 3];
+      container.appendChild(fw);
+      setTimeout(() => fw.remove(), 1600);
+    }, i * 180);
+  }
+}
+
+function createStars(){
+  const container = $("stars");
+  for(let i = 0; i < 100; i++){
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    container.appendChild(star);
+  }
+}
+
+// تشغيل الأغنية تلقائيًا أول ما العد التنازلي يخلص
+function playSong(){
+  if(musicEnabled) return;
+  song.play().then(() => {
+    musicEnabled = true;
+    musicButton.classList.remove("pulse");
+    updateMusicLabel();
+  }).catch(() => {
+    // المتصفح منع التشغيل التلقائي: الزرار بينبض عشان تدوس عليه
+    musicButton.classList.add("pulse");
+  });
+}
+
+
+musicButton.addEventListener("click", async () => {
+  if(!musicAvailable) return;
+  musicButton.classList.remove("pulse");
+  if(!musicEnabled){
+    try{ await song.play(); musicEnabled = true; }
+    catch(error){ console.error("Audio error:", error); }
+  } else {
+    song.pause(); musicEnabled = false;
+  }
+  updateMusicLabel();
+});
+
+createStars();
+shuffleCards();
+updateLanguage();
+</script>
+</body>
+</html>
